@@ -6,7 +6,7 @@
 
 ## DESCRIPTION:
 
-Wrappers around mysql gem.
+Wrappers around mysql gems to make trying other DB gems less painful.
 Consolidation of bits of code from many of my projects, going back 10+ years, into a gem.
 
 ###Instance level

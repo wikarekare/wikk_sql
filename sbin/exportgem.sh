@@ -8,6 +8,6 @@ git commit -m "#{PROJECT} release ${VERSION}"
 git tag -a ${VERSION} -m "#{PROJECT} release ${VERSION}"
 git push origin
 
-/usr/local/bin/rake release VERSION=${VERSION} #--trace
+rv run bundle exec rake release VERSION=${VERSION} #--trace
 
 sbin/export_doc.sh

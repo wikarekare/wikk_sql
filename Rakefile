@@ -1,27 +1,38 @@
-# -*- ruby -*-
-require 'rubygems'
-require 'hoe'
-Hoe.plugin :yard
+# frozen_string_literal: true
 
-Hoe.spec 'wikk_sql' do
-  self.readme_file = 'README.md'
-  self.developer( 'Rob Burrowes', 'r.burrowes@auckland.ac.nz')
-  remote_rdoc_dir = '' # Release to root
+require 'bundler/gem_tasks'
+require 'minitest/test_task'
 
-  self.yard_title = 'wikk_sql'
-  self.yard_options = [ '--markup', 'markdown', '--protected' ]
+# Minitest::TestTask.create
+# We need to run the tests for each DB adaptor
+# separately, as each adds the same methods to
+# the WIKK::SQL class, and we get conflict warnings
+require 'rake/testtask'
+adaptors = [ 'trilogy', 'mysql2', 'ruby-sql' ]
 
-  #  self.dependency "ruby-mysql", ['~> 1.0', '>= 1.0.0']
+adaptor_tasks = adaptors.map do |adaptor|
+  task_name = :"test_#{adaptor}"
+  announce_task = :"announce_#{adaptor}"
+
+  task announce_task do
+    puts "\n=== Running #{task_name} ==="
+  end
+
+  Rake::TestTask.new(task_name => announce_task) do |t|
+    t.libs << 'test'
+    t.test_files = FileList["test/test_#{adaptor}.rb"]
+    t.warning = true
+  end
+
+  task_name
 end
 
-# Validate manfest.txt
-# rake check_manifest
+desc 'Run all adaptor tests in isolated processes'
+task test: adaptor_tasks
 
-# Local checking. Creates pkg/
-# rake gem
+require 'rubocop/rake_task'
+RuboCop::RakeTask.new
 
-# create doc/
-# rake docs
-
-# Copy up to rubygem.org
-# rake release VERSION=1.0.1
+# We aren't running rubocop, as it spews out too much garbage
+# Works fine in the editor
+task default: [ :test ]

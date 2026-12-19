@@ -1,7 +1,11 @@
-History.txt
+CHANGELOG.md
 Manifest.txt
 README.md
 Rakefile
+version
+LICENSE
 lib/wikk_sql.rb
-lib/wikk_ruby_mysql.rb
-lib/wikk_mysql2.rb
+lib/wikk_sql/wikk_mysql2.rb
+lib/wikk_sql/wikk_ruby-mysql.rb
+lib/wikk_sql/wikk_trilogy.rb
+spec/**/*
